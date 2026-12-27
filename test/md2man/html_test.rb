@@ -10,6 +10,16 @@ describe 'html engine' do
     document.gsub(/^\s*\|/, '').chomp
   end
 
+  it 'starts a list immediately after a paragraph' do
+    list = "- first\n- second\n"
+    @markdown.render("Items:\n" + list).must_equal(@markdown.render("Items:\n\n" + list))
+  end
+
+  it 'starts a fenced code block immediately after a paragraph' do
+    code = "```\none\ntwo\n```\n"
+    @markdown.render("Run:\n" + code).must_equal(@markdown.render("Run:\n\n" + code))
+  end
+
   it 'renders nothing as nothing' do
     @markdown.render('').must_be_empty
   end
