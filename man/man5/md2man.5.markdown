@@ -89,6 +89,7 @@ md2man enables the following [Redcarpet] extensions while reading [Markdown]:
   * superscript
   * strikethrough
   * fenced\_code\_blocks
+  * lax\_spacing (lists and fenced code blocks can follow a paragraph without a blank line)
 
 ### Examples
 
